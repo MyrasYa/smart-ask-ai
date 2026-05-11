@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Syarat & Ketentuan - Smart Ask</title>
+    <meta name="description" content="Syarat dan ketentuan penggunaan layanan Smart Ask.">
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              heading: ['"Space Grotesk"', 'sans-serif'],
+              body: ['"Source Sans 3"', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <!-- Navbar -->
+    <nav class="p-4 shadow-md">
+      <div class="container mx-auto flex justify-between items-center">
+        <a href="index.html" class="text-white text-2xl font-bold font-heading rounded-md px-3 py-1 hover:bg-blue-700/50 transition-all">Smart Ask</a>
+        <div class="hidden sm:flex space-x-4">
+          <a href="index.html" class="text-white hover:text-blue-200 rounded-md px-3 py-1 transition-all font-body">Beranda</a>
+          <a href="about.html" class="text-white hover:text-blue-200 rounded-md px-3 py-1 transition-all font-body">Tentang</a>
+          <a href="contact.html" class="text-white hover:text-blue-200 rounded-md px-3 py-1 transition-all font-body">Kontak</a>
+        </div>
+        <button id="mobile-menu-button" class="sm:hidden text-white focus:outline-none">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+    
+    <div id="mobile-menu-overlay" class="mobile-nav-overlay">
+      <button id="close-mobile-menu-button" class="close-mobile-menu-button text-white focus:outline-none">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+      <ul class="mobile-nav-list text-right pr-4">
+        <li><a href="index.html" class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors rounded-md">Beranda</a></li>
+        <li><a href="about.html" class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors rounded-md">Tentang</a></li>
+        <li><a href="contact.html" class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors rounded-md">Kontak</a></li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-6 py-12 flex flex-col items-center">
+      <div class="text-center mb-8 slide-in-bottom">
+        <h1 class="font-heading text-5xl md:text-6xl font-bold text-white mb-4">
+          Syarat & Ketentuan
+        </h1>
+        <p class="text-lg text-blue-100 font-body">Terakhir diperbarui: 24 Juli 2025</p>
+      </div>
+
+      <section class="info-card max-w-4xl w-full text-left fade-in-staggered delay-1">
+        <div class="prose max-w-none">
+        <p class="text-gray-700 mb-6 font-body text-lg">
+        <p class="text-gray-700 mb-4">
+          Selamat datang di Smart Ask. Dengan mengakses atau menggunakan situs
+          web ini, Anda setuju untuk terikat oleh Syarat dan Ketentuan berikut.
+          Jika Anda tidak setuju dengan bagian mana pun dari syarat dan
+          ketentuan ini, Anda tidak boleh menggunakan situs web ini.
+        </p>
+        <h2 class="font-heading text-2xl font-bold text-gray-800 mb-4 mt-8">
+          Penggunaan Layanan
+        </h2>
+        <p class="text-gray-700 mb-4 font-body leading-relaxed">
+          Layanan yang disediakan oleh Smart Ask dimaksudkan untuk tujuan
+          informasi dan hiburan. Anda setuju untuk tidak menggunakan layanan ini
+          untuk tujuan ilegal atau tidak sah.
+        </p>
+        <h2 class="font-heading text-2xl font-bold text-gray-800 mb-4 mt-8">
+          Ketersediaan Layanan
+        </h2>
+        <p class="text-gray-700 mb-4 font-body leading-relaxed">
+          Kami berusaha untuk memastikan bahwa situs web tersedia 24/7, tetapi
+          kami tidak bertanggung jawab jika situs web tidak tersedia pada waktu
+          tertentu karena alasan apa pun.
+        </p>
+        <h2 class="font-heading text-2xl font-bold text-gray-800 mb-4 mt-8">
+          Batasan Tanggung Jawab
+        </h2>
+        <p class="text-gray-700 mb-4 font-body leading-relaxed">
+          Informasi yang diberikan oleh AI adalah hasil dari model bahasa dan
+          mungkin tidak selalu akurat, lengkap, atau terkini. Kami tidak
+          bertanggung jawab atas kerugian atau kerusakan yang timbul dari
+          penggunaan informasi ini.
+        </p>
+        <h2 class="font-heading text-2xl font-bold text-gray-800 mb-4 mt-8">
+          Perubahan pada Syarat & Ketentuan
+        </h2>
+        <p class="text-gray-700 mb-4 font-body leading-relaxed">
+          Kami berhak untuk mengubah Syarat & Ketentuan ini kapan saja.
+          Perubahan akan berlaku segera setelah diposting di situs web.
+        </p>
+        <p class="text-gray-700 font-body leading-relaxed font-semibold mt-6 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-600">
+          Dengan terus menggunakan layanan kami setelah perubahan tersebut, Anda
+          dianggap telah menerima Syarat & Ketentuan yang direvisi.
+        </p>
+        </div>
+        
+        <div class="mt-8 pt-6 border-t border-gray-200">
+          <a href="chat.html" class="btn-primary inline-flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+            </svg>
+            Mulai Menggunakan Smart Ask
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      class="text-white p-6 text-center shadow-inner fade-in-staggered delay-2"
+    >
+      <div class="container mx-auto">
+        <div class="flex flex-wrap justify-center gap-6 mb-4">
+          <a href="about.html" class="hover:text-gray-300 transition-colors"
+            >Tentang Kami</a
+          >
+          <a href="contact.html" class="hover:text-gray-300 transition-colors"
+            >Kontak</a
+          >
+          <a href="privacy.html" class="hover:text-gray-300 transition-colors"
+            >Kebijakan Privasi</a
+          >
+          <a href="terms.html" class="hover:text-gray-300 transition-colors"
+            >Syarat & Ketentuan</a
+          >
+        </div>
+        <p>&copy; 2025 Smart Ask. Hak Cipta Dilindungi Undang-Undang.</p>
+      </div>
+    </footer>
+  </body>
+</html>

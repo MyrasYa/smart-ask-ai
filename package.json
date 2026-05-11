@@ -1,0 +1,35 @@
+{
+  "name": "smart-ask",
+  "version": "1.0.0",
+  "description": "AI Q&A Chatbox menggunakan Replicate API dan Granite 3.3b",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch ./server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.22.1",
+    "replicate": "^0.29.0"
+  },
+  "keywords": [
+    "AI",
+    "Chatbot",
+    "Node.js",
+    "Express.js",
+    "Replicate",
+    "Groq",
+    "Granite",
+    "Llama",
+    "Streaming",
+    "Web Application",
+    "Fullstack"
+  ],
+  "author": "Rasya Akbar Muhammad Zein",
+  "license": "ISC",
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}
