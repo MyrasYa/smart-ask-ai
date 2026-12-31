@@ -6,42 +6,34 @@
     <title>Kontak - Smart Ask</title>
     <meta
       name="description"
-      content="Hubungi kami untuk pertanyaan, saran, atau bantuan seputar Smart Ask."
-    />
+      content="Hubungi kami untuk pertanyaan, saran, atau bantuan seputar Smart Ask." />
     <link rel="stylesheet" href="../assets/vendor/glisse.css" />
     <link rel="stylesheet" href="../assets/css/main.css" />
     <link rel="stylesheet" href="../assets/css/tailwind.css" />
-    
+
   </head>
   <body class="min-h-screen flex flex-col">
     <!-- Navbar -->
     <nav class="p-4 shadow-md" data-variant="clear">
       <div class="container mx-auto flex justify-between items-center">
         <a
-          href="index.html"
+          href="/"
           class="text-white text-3xl font-bold font-heading rounded-md px-3 py-1  transition-all">Smart
           Ask</a>
         <div class="hidden sm:flex space-x-4">
           <a
-            href="index.html"
-            class="text-white hover:text-blue-200 rounded-md px-3 py-1 transition-all font-body"
-            >Beranda</a
-          >
+            href="/"
+            class="text-white hover:text-blue-200 rounded-md px-3 py-1 transition-all font-body">Beranda</a>
           <a
-            href="about.html"
-            class="text-white hover:text-blue-200 rounded-md px-3 py-1 transition-all font-body"
-            >Tentang</a
-          >
+            href="/tentang"
+            class="text-white hover:text-blue-200 rounded-md px-3 py-1 transition-all font-body">Tentang</a>
           <a
-            href="contact.html"
-            class="text-white hover:text-blue-200 rounded-md px-3 py-1 transition-all font-body border-b-2 border-blue-400"
-            >Kontak</a
-          >
+            href="/kontak"
+            class="text-white hover:text-blue-200 rounded-md px-3 py-1 transition-all font-body border-b-2 border-blue-400">Kontak</a>
         </div>
         <button
           id="mobile-menu-button"
-          class="sm:hidden text-white focus:outline-none"
-        >
+          class="sm:hidden text-white focus:outline-none">
           <i data-lucide="menu" class="icon"></i>
         </button>
       </div>
@@ -51,31 +43,24 @@
     <div id="mobile-menu-overlay" class="mobile-nav-overlay">
       <button
         id="close-mobile-menu-button"
-        class="close-mobile-menu-button text-white focus:outline-none"
-      >
+        class="close-mobile-menu-button text-white focus:outline-none">
         <i data-lucide="x" class="icon"></i>
       </button>
       <ul class="mobile-nav-list text-right pr-4">
         <li>
           <a
-            href="index.html"
-            class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors rounded-md"
-            >Beranda</a
-          >
+            href="/"
+            class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors rounded-md">Beranda</a>
         </li>
         <li>
           <a
-            href="about.html"
-            class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors rounded-md"
-            >Tentang</a
-          >
+            href="/tentang"
+            class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors rounded-md">Tentang</a>
         </li>
         <li>
           <a
-            href="contact.html"
-            class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors rounded-md"
-            >Kontak</a
-          >
+            href="/kontak"
+            class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors rounded-md">Kontak</a>
         </li>
         <!-- Tambahkan link lain jika ada -->
       </ul>
@@ -83,15 +68,12 @@
 
     <!-- Main Content -->
     <main
-      class="flex-grow container mx-auto px-6 py-12 flex flex-col items-center justify-center"
-    >
+      class="flex-grow container mx-auto px-6 py-12 flex flex-col items-center justify-center">
       <div class="text-center mb-12 slide-in-bottom">
         <h1 class="font-heading text-5xl md:text-6xl font-bold text-white mb-4">
           Hubungi
           <span
-            class="text-gradient bg-gradient-to-r from-blue-300 to-purple-300 bg-clip-text text-transparent"
-            >Kami</span
-          >
+            class="text-gradient bg-gradient-to-r from-blue-300 to-purple-300 bg-clip-text text-transparent">Kami</span>
         </h1>
         <p class="text-xl text-blue-100 max-w-2xl mx-auto font-body">
           Kami senang mendengar dari Anda! Jangan ragu untuk menghubungi kami
@@ -113,8 +95,7 @@
             </p>
             <a
               href="mailto:rasyaakbar2310@gmail.com"
-              class="inline-block mt-4 text-blue-600 hover:text-blue-700 font-semibold text-sm font-body"
-            >
+              class="inline-block mt-4 text-blue-600 hover:text-blue-700 font-semibold text-sm font-body">
               Kirim Email →
             </a>
           </div>
@@ -130,8 +111,7 @@
             <p class="text-gray-600 font-body">+62 895 3382 47890</p>
             <a
               href="tel:+6289533824790"
-              class="inline-block mt-4 text-blue-600 hover:text-blue-700 font-semibold text-sm font-body"
-            >
+              class="inline-block mt-4 text-blue-600 hover:text-blue-700 font-semibold text-sm font-body">
               Hubungi Sekarang →
             </a>
           </div>
@@ -160,13 +140,12 @@
               Jelajahi platform kami atau mulai chat dengan AI sekarang!
             </p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="about.html" class="btn-primary">
+              <a href="/tentang" class="btn-primary">
                 Pelajari Lebih Lanjut
               </a>
               <a
-                href="chat.html"
-                class="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-md text-white text-lg font-semibold font-heading py-3 px-6 rounded-lg border border-white/20 hover:bg-white/20 transition-all duration-300"
-              >
+                href="/chat"
+                class="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-md text-white text-lg font-semibold font-heading py-3 px-6 rounded-lg border border-white/20 hover:bg-white/20 transition-all duration-300">
                 <i data-lucide="message-circle" class="icon"></i>
                 Mulai Chat
               </a>
@@ -182,27 +161,39 @@
         <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 text-left">
           <div class="md:col-span-2">
             <h3 class="font-heading text-2xl font-bold mb-3">Smart Ask</h3>
-            <p class="text-blue-100 mb-4 font-body">Platform AI Q&A modern yang memberikan akses mudah ke model AI terkemuka untuk menjawab semua pertanyaan Anda.</p>
+            <p class="text-blue-100 mb-4 font-body">Platform AI Q&A modern yang
+              memberikan akses mudah ke model AI terkemuka untuk menjawab semua
+              pertanyaan Anda.</p>
           </div>
           <div>
             <h4 class="font-heading font-semibold mb-3">Navigasi</h4>
             <ul class="space-y-2 font-body">
-              <li><a href="index.html" class="text-blue-100 hover:text-white transition-colors">Beranda</a></li>
-              <li><a href="about.html" class="text-blue-100 hover:text-white transition-colors">Tentang</a></li>
-              <li><a href="chat.html" class="text-blue-100 hover:text-white transition-colors">Chat AI</a></li>
-              <li><a href="contact.html" class="text-blue-100 hover:text-white transition-colors">Kontak</a></li>
+              <li><a href="/"
+                  class="text-blue-100 hover:text-white transition-colors">Beranda</a></li>
+              <li><a href="/tentang"
+                  class="text-blue-100 hover:text-white transition-colors">Tentang</a></li>
+              <li><a href="/chat"
+                  class="text-blue-100 hover:text-white transition-colors">Chat
+                  AI</a></li>
+              <li><a href="/kontak"
+                  class="text-blue-100 hover:text-white transition-colors">Kontak</a></li>
             </ul>
           </div>
           <div>
             <h4 class="font-heading font-semibold mb-3">Legal</h4>
             <ul class="space-y-2 font-body">
-              <li><a href="privacy.html" class="text-blue-100 hover:text-white transition-colors">Kebijakan Privasi</a></li>
-              <li><a href="terms.html" class="text-blue-100 hover:text-white transition-colors">Syarat & Ketentuan</a></li>
+              <li><a href="/privasi"
+                  class="text-blue-100 hover:text-white transition-colors">Kebijakan
+                  Privasi</a></li>
+              <li><a href="/ketentuan"
+                  class="text-blue-100 hover:text-white transition-colors">Syarat
+                  & Ketentuan</a></li>
             </ul>
           </div>
         </div>
         <div class="border-t border-white/10 pt-6">
-          <p class="text-blue-100 font-body">&copy; 2025 Smart Ask. Hak Cipta Dilindungi Undang-Undang.</p>
+          <p class="text-blue-100 font-body">&copy; 2025 Smart Ask. Hak Cipta
+            Dilindungi Undang-Undang.</p>
         </div>
       </div>
     </footer>

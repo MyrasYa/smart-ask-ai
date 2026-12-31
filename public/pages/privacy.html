@@ -4,137 +4,174 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Kebijakan Privasi - Smart Ask</title>
-    <meta name="description" content="Kebijakan privasi Smart Ask - Bagaimana kami melindungi dan mengelola data Anda.">
+    <meta name="description"
+      content="Kebijakan privasi Smart Ask - Bagaimana kami melindungi dan mengelola data Anda.">
     <link rel="stylesheet" href="../assets/vendor/glisse.css" />
     <link rel="stylesheet" href="../assets/css/main.css" />
     <link rel="stylesheet" href="../assets/css/tailwind.css" />
-    
+
   </head>
   <body class="min-h-screen flex flex-col">
     <nav class="p-4 shadow-md" data-variant="clear">
       <div class="container mx-auto flex justify-between items-center">
         <a
-          href="index.html"
+          href="/"
           class="text-white text-3xl font-bold font-heading rounded-md px-3 py-1  transition-all">Smart
           Ask</a>
         <div class="hidden sm:flex space-x-4">
-          <a href="index.html" class="text-white hover:text-blue-200 rounded-md px-3 py-1 transition-all font-body">Beranda</a>
-          <a href="about.html" class="text-white hover:text-blue-200 rounded-md px-3 py-1 transition-all font-body">Tentang</a>
-          <a href="contact.html" class="text-white hover:text-blue-200 rounded-md px-3 py-1 transition-all font-body">Kontak</a>
+          <a href="/"
+            class="text-white hover:text-blue-200 rounded-md px-3 py-1 transition-all font-body">Beranda</a>
+          <a href="/tentang"
+            class="text-white hover:text-blue-200 rounded-md px-3 py-1 transition-all font-body">Tentang</a>
+          <a href="/kontak"
+            class="text-white hover:text-blue-200 rounded-md px-3 py-1 transition-all font-body">Kontak</a>
         </div>
-        <button id="mobile-menu-button" class="sm:hidden text-white focus:outline-none">
+        <button id="mobile-menu-button"
+          class="sm:hidden text-white focus:outline-none">
           <i data-lucide="menu" class="icon"></i>
         </button>
       </div>
     </nav>
-    
+
     <div id="mobile-menu-overlay" class="mobile-nav-overlay">
-      <button id="close-mobile-menu-button" class="close-mobile-menu-button text-white focus:outline-none">
+      <button id="close-mobile-menu-button"
+        class="close-mobile-menu-button text-white focus:outline-none">
         <i data-lucide="x" class="icon"></i>
       </button>
       <ul class="mobile-nav-list text-right pr-4">
-        <li><a href="index.html" class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors rounded-md">Beranda</a></li>
-        <li><a href="about.html" class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors rounded-md">Tentang</a></li>
-        <li><a href="contact.html" class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors rounded-md">Kontak</a></li>
+        <li><a href="/"
+            class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors rounded-md">Beranda</a></li>
+        <li><a href="/tentang"
+            class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors rounded-md">Tentang</a></li>
+        <li><a href="/kontak"
+            class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors rounded-md">Kontak</a></li>
       </ul>
     </div>
 
-    <main class="flex-grow container mx-auto px-6 py-12 flex flex-col items-center">
+    <main
+      class="flex-grow container mx-auto px-6 py-12 flex flex-col items-center">
       <div class="text-center mb-8 slide-in-bottom">
         <h1 class="font-heading text-5xl md:text-6xl font-bold text-white mb-4">
           Kebijakan Privasi
         </h1>
-        <p class="text-lg text-blue-100 font-body">Terakhir diperbarui: 30 Desember 2026</p>
+        <p class="text-lg text-blue-100 font-body">Terakhir diperbarui: 30
+          Desember 2026</p>
       </div>
 
-      <section class="info-card max-w-4xl w-full text-left fade-in-staggered delay-1">
+      <section
+        class="info-card max-w-4xl w-full text-left fade-in-staggered delay-1">
         <div class="prose max-w-none">
-        <p class="text-gray-700 mb-6 font-body text-lg">
-        <p class="text-gray-700 mb-4">
-          Kebijakan Privasi ini menjelaskan bagaimana Smart Ask mengumpulkan,
-          menggunakan, dan melindungi informasi pribadi Anda saat Anda
-          menggunakan layanan kami.
-        </p>
-        <h2 class="font-heading text-2xl font-bold text-gray-800 mb-4 mt-8">
-          Informasi yang Kami Kumpulkan
-        </h2>
-        <p class="text-gray-700 mb-4 font-body leading-relaxed">
-          Kami tidak secara langsung mengumpulkan informasi pribadi yang dapat
-          mengidentifikasi Anda (seperti nama, alamat email) melalui aplikasi
-          ini. Namun, saat Anda menggunakan fitur chat AI, pertanyaan yang Anda
-          ajukan akan dikirimkan ke penyedia AI pihak ketiga (Replicate atau
-          Groq) untuk diproses. Kami tidak menyimpan riwayat chat Anda di server
-          kami.
-        </p>
-        <h2 class="font-heading text-2xl font-bold text-gray-800 mb-4 mt-8">
-          Bagaimana Kami Menggunakan Informasi Anda
-        </h2>
-        <p class="text-gray-700 mb-4 font-body leading-relaxed">
-          Informasi yang Anda berikan melalui pertanyaan chat hanya digunakan
-          untuk tujuan memproses permintaan Anda melalui API AI yang relevan dan
-          mengembalikan jawaban kepada Anda.
-        </p>
-        <h2 class="font-heading text-2xl font-bold text-gray-800 mb-4 mt-8">Keamanan Data</h2>
-        <p class="text-gray-700 mb-4 font-body leading-relaxed">
-          Kami mengambil langkah-langkah yang wajar untuk melindungi informasi
-          Anda. Namun, perlu diingat bahwa tidak ada metode transmisi data
-          melalui internet atau metode penyimpanan elektronik yang 100% aman.
-        </p>
-        <h2 class="font-heading text-2xl font-bold text-gray-800 mb-4 mt-8">
-          Perubahan pada Kebijakan Privasi Ini
-        </h2>
-        <p class="text-gray-700 mb-4 font-body leading-relaxed">
-          Kami dapat memperbarui Kebijakan Privasi kami dari waktu ke waktu.
-          Kami akan memberitahu Anda tentang perubahan apa pun dengan memposting
-          Kebijakan Privasi baru di halaman ini.
-        </p>
-        <p class="text-gray-700 font-body leading-relaxed font-semibold mt-6 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-600">
-          Dengan terus menggunakan Smart Ask, Anda menyetujui Kebijakan Privasi
-          ini.
-        </p>
-        </div>
-        
-        <div class="mt-8 pt-6 border-t border-gray-200">
-          <a href="contact.html" class="btn-primary inline-flex items-center gap-2">
-            <i data-lucide="circle-help" class="icon"></i>
-            Hubungi Kami untuk Pertanyaan
-          </a>
-        </div>
-      </section>
-    </main>
-
-    <footer class="text-white p-8 text-center border-t border-white/10">
-      <div class="container mx-auto max-w-6xl">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 text-left">
-          <div class="md:col-span-2">
-            <h3 class="font-heading text-2xl font-bold mb-3">Smart Ask</h3>
-            <p class="text-blue-100 mb-4 font-body">
-              Platform AI Q&A modern yang memberikan akses mudah ke model AI terkemuka untuk menjawab semua pertanyaan Anda.
+          <p class="text-gray-700 mb-6 font-body text-lg">
+            <p class="text-gray-700 mb-4">
+              Kebijakan Privasi ini menjelaskan bagaimana Smart Ask
+              mengumpulkan,
+              menggunakan, dan melindungi informasi pribadi Anda saat Anda
+              menggunakan layanan kami.
+            </p>
+            <h2 class="font-heading text-2xl font-bold text-gray-800 mb-4 mt-8">
+              Informasi yang Kami Kumpulkan
+            </h2>
+            <p class="text-gray-700 mb-4 font-body leading-relaxed">
+              Kami tidak secara langsung mengumpulkan informasi pribadi yang
+              dapat
+              mengidentifikasi Anda (seperti nama, alamat email) melalui
+              aplikasi
+              ini. Namun, saat Anda menggunakan fitur chat AI, pertanyaan yang
+              Anda
+              ajukan akan dikirimkan ke penyedia AI pihak ketiga (Replicate atau
+              Groq) untuk diproses. Kami tidak menyimpan riwayat chat Anda di
+              server
+              kami.
+            </p>
+            <h2 class="font-heading text-2xl font-bold text-gray-800 mb-4 mt-8">
+              Bagaimana Kami Menggunakan Informasi Anda
+            </h2>
+            <p class="text-gray-700 mb-4 font-body leading-relaxed">
+              Informasi yang Anda berikan melalui pertanyaan chat hanya
+              digunakan
+              untuk tujuan memproses permintaan Anda melalui API AI yang relevan
+              dan
+              mengembalikan jawaban kepada Anda.
+            </p>
+            <h2
+              class="font-heading text-2xl font-bold text-gray-800 mb-4 mt-8">Keamanan
+              Data</h2>
+            <p class="text-gray-700 mb-4 font-body leading-relaxed">
+              Kami mengambil langkah-langkah yang wajar untuk melindungi
+              informasi
+              Anda. Namun, perlu diingat bahwa tidak ada metode transmisi data
+              melalui internet atau metode penyimpanan elektronik yang 100%
+              aman.
+            </p>
+            <h2 class="font-heading text-2xl font-bold text-gray-800 mb-4 mt-8">
+              Perubahan pada Kebijakan Privasi Ini
+            </h2>
+            <p class="text-gray-700 mb-4 font-body leading-relaxed">
+              Kami dapat memperbarui Kebijakan Privasi kami dari waktu ke waktu.
+              Kami akan memberitahu Anda tentang perubahan apa pun dengan
+              memposting
+              Kebijakan Privasi baru di halaman ini.
+            </p>
+            <p
+              class="text-gray-700 font-body leading-relaxed font-semibold mt-6 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-600">
+              Dengan terus menggunakan Smart Ask, Anda menyetujui Kebijakan
+              Privasi
+              ini.
             </p>
           </div>
-          <div>
-            <h4 class="font-heading font-semibold mb-3">Navigasi</h4>
-            <ul class="space-y-2 font-body">
-              <li><a href="index.html" class="text-blue-100 hover:text-white transition-colors">Beranda</a></li>
-              <li><a href="about.html" class="text-blue-100 hover:text-white transition-colors">Tentang</a></li>
-              <li><a href="chat.html" class="text-blue-100 hover:text-white transition-colors">Chat AI</a></li>
-              <li><a href="contact.html" class="text-blue-100 hover:text-white transition-colors">Kontak</a></li>
-            </ul>
+
+          <div class="mt-8 pt-6 border-t border-gray-200">
+            <a href="/kontak"
+              class="btn-primary inline-flex items-center gap-2">
+              <i data-lucide="circle-help" class="icon"></i>
+              Hubungi Kami untuk Pertanyaan
+            </a>
           </div>
-          <div>
-            <h4 class="font-heading font-semibold mb-3">Legal</h4>
-            <ul class="space-y-2 font-body">
-              <li><a href="privacy.html" class="text-blue-100 hover:text-white transition-colors">Kebijakan Privasi</a></li>
-              <li><a href="terms.html" class="text-blue-100 hover:text-white transition-colors">Syarat & Ketentuan</a></li>
-            </ul>
+        </section>
+      </main>
+
+      <footer class="text-white p-8 text-center border-t border-white/10">
+        <div class="container mx-auto max-w-6xl">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 text-left">
+            <div class="md:col-span-2">
+              <h3 class="font-heading text-2xl font-bold mb-3">Smart Ask</h3>
+              <p class="text-blue-100 mb-4 font-body">Platform AI Q&A modern
+                yang memberikan akses mudah ke model AI terkemuka untuk menjawab
+                semua pertanyaan Anda.</p>
+            </div>
+            <div>
+              <h4 class="font-heading font-semibold mb-3">Navigasi</h4>
+              <ul class="space-y-2 font-body">
+                <li><a href="/"
+                    class="text-blue-100 hover:text-white transition-colors">Beranda</a></li>
+                <li><a href="/tentang"
+                    class="text-blue-100 hover:text-white transition-colors">Tentang</a></li>
+                <li><a href="/chat"
+                    class="text-blue-100 hover:text-white transition-colors">Chat
+                    AI</a></li>
+                <li><a href="/kontak"
+                    class="text-blue-100 hover:text-white transition-colors">Kontak</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-heading font-semibold mb-3">Legal</h4>
+              <ul class="space-y-2 font-body">
+                <li><a href="/privasi"
+                    class="text-blue-100 hover:text-white transition-colors">Kebijakan
+                    Privasi</a></li>
+                <li><a href="/ketentuan"
+                    class="text-blue-100 hover:text-white transition-colors">Syarat
+                    & Ketentuan</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="border-t border-white/10 pt-6">
+            <p class="text-blue-100 font-body">&copy; 2025 Smart Ask. Hak Cipta
+              Dilindungi Undang-Undang.</p>
           </div>
         </div>
-        <div class="border-t border-white/10 pt-6">
-          <p class="text-blue-100 font-body">&copy; 2025 Smart Ask. Hak Cipta Dilindungi Undang-Undang.</p>
-        </div>
-      </div>
-    </footer>
-    <script src="../assets/vendor/lucide.min.js"></script>
-    <script src="../assets/js/app.js"></script>
-  </body>
-</html>
+      </footer>
+      <script src="../assets/vendor/lucide.min.js"></script>
+      <script src="../assets/js/app.js"></script>
+    </body>
+  </html>

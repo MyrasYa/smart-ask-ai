@@ -1,14 +1,11 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const isFirstVisit = !sessionStorage.getItem("smart-ask-loaded");
   const splash = document.querySelector(".page-splash");
-
   if (splash) {
-    if (isFirstVisit) {
-      sessionStorage.setItem("smart-ask-loaded", "true");
+    if (window.__SKIP_SPLASH__) {
+      splash.remove();
+    } else {
       window.setTimeout(() => splash.classList.add("is-leaving"), 1550);
       window.setTimeout(() => splash.remove(), 3050);
-    } else {
-      splash.remove();
     }
   }
 

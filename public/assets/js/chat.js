@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
     event.stopPropagation();
     const open = !customSelect.classList.contains("open");
 
-    if (open) {
+    if (open && providerMenu) {
       const bounds = customSelect.getBoundingClientRect();
       document.body.appendChild(providerMenu);
       providerMenu.style.position = "fixed";
@@ -49,9 +49,12 @@ document.addEventListener("DOMContentLoaded", () => {
       event.preventDefault();
       event.stopPropagation();
       aiProvider.value = option.dataset.value;
-      providerLabel.textContent = option.dataset.value === "groq"
-        ? "Mixtral · Groq"
-        : "Granite · Replicate";
+      if (providerLabel) {
+        providerLabel.textContent =
+          option.dataset.value === "groq"
+            ? "Mixtral · Groq"
+            : "Granite · Replicate";
+      }
 
       providerOptions.forEach((item) => {
         const selected = item === option;
@@ -64,7 +67,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.addEventListener("click", (event) => {
-    if (!customSelect?.contains(event.target) && !providerMenu?.contains(event.target)) {
+    if (
+      !customSelect?.contains(event.target) &&
+      !providerMenu?.contains(event.target)
+    ) {
       closeProviderMenu();
     }
   });
@@ -76,7 +82,12 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("scroll", closeProviderMenu, { passive: true });
   window.addEventListener("resize", closeProviderMenu, { passive: true });
 
+  function isNearBottom(el, threshold = 80) {
+    return el.scrollHeight - el.scrollTop - el.clientHeight <= threshold;
+  }
+
   function displayMessage(message, sender) {
+    const shouldStick = isNearBottom(chatLog);
     const messageElement = document.createElement("div");
     messageElement.classList.add(sender === "user" ? "user-msg" : "ai-msg");
 
@@ -93,14 +104,18 @@ document.addEventListener("DOMContentLoaded", () => {
     content.textContent = message;
 
     messageElement.append(avatar, content);
-    window.lucide?.createIcons();
     chatLog.appendChild(messageElement);
-    chatLog.scrollTop = chatLog.scrollHeight;
+    window.lucide?.createIcons();
+
+    if (shouldStick) {
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
     return messageElement;
   }
 
   function showError(messageElement, message) {
-    const content = messageElement.querySelector(".message-content");
+    const content = messageElement?.querySelector(".message-content");
+    if (!content) return;
     const paragraph = document.createElement("p");
     paragraph.textContent = message;
     content.replaceChildren(paragraph);
@@ -108,6 +123,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function addCopyButton(codeBlock, code) {
+    if (!codeBlock || codeBlock.querySelector(".copy-btn")) return;
     const button = document.createElement("button");
     button.type = "button";
     button.className = "copy-btn";
@@ -126,14 +142,14 @@ document.addEventListener("DOMContentLoaded", () => {
     codeBlock.appendChild(button);
   }
 
-  function renderResponse(messageElement, responseText) {
-    const content = messageElement.querySelector(".message-content");
+  function renderMarkdown(container, responseText, { highlight = false } = {}) {
+    const shouldStick = isNearBottom(chatLog);
     const rendered = document.createElement("div");
     const html = marked.parse(responseText);
     rendered.innerHTML = DOMPurify.sanitize(html, {
       USE_PROFILES: { html: true },
     });
-    content.replaceChildren(rendered);
+    container.replaceChildren(rendered);
 
     rendered.querySelectorAll("pre code").forEach((codeElement) => {
       const code = codeElement.textContent;
@@ -142,9 +158,16 @@ document.addEventListener("DOMContentLoaded", () => {
         language && hljs.getLanguage(language)
           ? `hljs language-${language}`
           : "hljs";
-      hljs.highlightElement(codeElement);
-      addCopyButton(codeElement.closest("pre"), code);
+
+      if (highlight) {
+        hljs.highlightElement(codeElement);
+        addCopyButton(codeElement.closest("pre"), code);
+      }
     });
+
+    if (shouldStick) {
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
   }
 
   chatForm.addEventListener("submit", async (event) => {
@@ -158,6 +181,10 @@ document.addEventListener("DOMContentLoaded", () => {
     displayMessage(prompt, "user");
 
     const aiMessage = displayMessage("", "ai");
+    const contentEl = aiMessage.querySelector(".message-content");
+    const streamEl = document.createElement("div");
+    streamEl.className = "stream-output";
+
     const thinking = document.createElement("div");
     thinking.className = "thinking-indicator";
     thinking.setAttribute("role", "status");
@@ -171,7 +198,6 @@ document.addEventListener("DOMContentLoaded", () => {
       <span class="thinking-text">Thinking</span>
       <span class="thinking-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>
     `;
-    aiMessage.querySelector(".message-content").append(thinking);
 
     const submitButton = chatForm.querySelector('button[type="submit"]');
     const controller = new AbortController();
@@ -183,14 +209,29 @@ document.addEventListener("DOMContentLoaded", () => {
     cancelButton.addEventListener("click", () => {
       controller.abort();
       cancelButton.disabled = true;
-      cancelButton.querySelector("span").textContent = "Dibatalkan";
+      const label = cancelButton.querySelector("span");
+      if (label) label.textContent = "Dibatalkan";
     });
     thinking.appendChild(cancelButton);
+
+    contentEl.replaceChildren(streamEl, thinking);
     window.lucide?.createIcons();
 
     userInput.disabled = true;
     if (submitButton) submitButton.disabled = true;
     userInput.value = "";
+
+    let responseText = "";
+    let renderRaf = null;
+    let streamDone = false;
+
+    const scheduleStreamRender = () => {
+      if (renderRaf) return;
+      renderRaf = requestAnimationFrame(() => {
+        renderRaf = null;
+        renderMarkdown(streamEl, responseText, { highlight: false });
+      });
+    };
 
     try {
       const response = await fetch("/ask", {
@@ -214,7 +255,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const reader = response.body.getReader();
       const decoder = new TextDecoder("utf-8");
       let buffer = "";
-      let responseText = "";
 
       while (true) {
         const { value, done } = await reader.read();
@@ -225,30 +265,54 @@ document.addEventListener("DOMContentLoaded", () => {
         buffer = lines.pop() || "";
 
         for (const line of lines) {
-          if (!line.startsWith("data: ")) continue;
+          const trimmed = line.trim();
+          if (!trimmed.startsWith("data:")) continue;
 
-          const json = line.slice(6);
-          if (json === "[DONE]") {
+          const raw = trimmed.slice(5).trim();
+          if (!raw) continue;
+          if (raw === "[DONE]") {
+            streamDone = true;
             buffer = "";
             break;
           }
 
+          let data;
           try {
-            const data = JSON.parse(json);
-            if (typeof data.chunk === "string") responseText += data.chunk;
-            if (typeof data.error === "string") throw new Error(data.error);
-          } catch (error) {
-            throw error instanceof Error
-              ? error
-              : new Error("Respons server tidak dapat dibaca.");
+            data = JSON.parse(raw);
+          } catch {
+            continue;
+          }
+
+          if (typeof data.error === "string") throw new Error(data.error);
+          if (typeof data.chunk === "string") {
+            responseText += data.chunk;
+            scheduleStreamRender();
           }
         }
+
+        if (streamDone) break;
       }
 
-      renderResponse(aiMessage, responseText);
+      if (renderRaf) {
+        cancelAnimationFrame(renderRaf);
+        renderRaf = null;
+      }
+
+      renderMarkdown(contentEl, responseText, { highlight: true });
     } catch (error) {
+      if (renderRaf) {
+        cancelAnimationFrame(renderRaf);
+        renderRaf = null;
+      }
+
       if (error instanceof DOMException && error.name === "AbortError") {
-        showError(aiMessage, "Permintaan dibatalkan.");
+        if (responseText.trim()) {
+          renderMarkdown(contentEl, `${responseText}\n\n*(Respons dibatalkan)*`, {
+            highlight: true,
+          });
+        } else {
+          showError(aiMessage, "Permintaan dibatalkan.");
+        }
         return;
       }
 

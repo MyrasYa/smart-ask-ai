@@ -6,7 +6,6 @@ import express from "express";
 import rateLimit from "express-rate-limit";
 import helmet from "helmet";
 import Replicate from "replicate";
-import { siAboutdotme } from "simple-icons";
 
 dotenv.config();
 
