@@ -1,29 +1,15 @@
 document.addEventListener("DOMContentLoaded", () => {
   const isFirstVisit = !sessionStorage.getItem("smart-ask-loaded");
+  const splash = document.querySelector(".page-splash");
 
-  if (isFirstVisit) {
-    sessionStorage.setItem("smart-ask-loaded", "true");
-    const splash = document.createElement("div");
-    splash.className = "page-splash";
-    splash.setAttribute("role", "status");
-    splash.setAttribute("aria-label", "Halaman Smart Ask sedang dimuat");
-    splash.innerHTML = `
-      <div class="page-splash-inner">
-        <span class="page-splash-mark" aria-hidden="true">SA</span>
-        <p class="page-splash-kicker">Welcome to</p>
-        <h1 class="page-splash-title">Smart Ask</h1>
-        <span class="page-splash-line" aria-hidden="true"></span>
-      </div>
-    `;
-    document.body.prepend(splash);
-
-    window.setTimeout(() => {
-      splash.classList.add("is-leaving");
-    }, 1550);
-
-    window.setTimeout(() => {
+  if (splash) {
+    if (isFirstVisit) {
+      sessionStorage.setItem("smart-ask-loaded", "true");
+      window.setTimeout(() => splash.classList.add("is-leaving"), 1550);
+      window.setTimeout(() => splash.remove(), 3050);
+    } else {
       splash.remove();
-    }, 3050);
+    }
   }
 
   const motion = window.Motion;
@@ -32,7 +18,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (motion?.animate) {
       motion.animate(
         el,
-        { opacity: [0, 1], transform: [`translateY(${y}px)`, "translateY(0px)"] },
+        {
+          opacity: [0, 1],
+          transform: [`translateY(${y}px)`, "translateY(0px)"],
+        },
         { duration, delay, easing: [0.22, 1, 0.36, 1] },
       );
     } else {
@@ -44,9 +33,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const revealConfigs = [
     { selector: "#hero-bg", y: 28, duration: 0.7, delay: 0 },
-    { selector: ".slide-in-bottom-content", y: 24, duration: 0.65, delay: 0.08 },
+    {
+      selector: ".slide-in-bottom-content",
+      y: 24,
+      duration: 0.65,
+      delay: 0.08,
+    },
     { selector: "#about-and-advantages", y: 26, duration: 0.65, delay: 0 },
-    { selector: "#about-and-advantages .glass-card", y: 20, duration: 0.6, delay: 0.08 },
+    {
+      selector: "#about-and-advantages .glass-card",
+      y: 20,
+      duration: 0.6,
+      delay: 0.08,
+    },
     { selector: ".tech-carousel", y: 22, duration: 0.6, delay: 0.1 },
     { selector: "footer", y: 24, duration: 0.65, delay: 0 },
   ];
@@ -109,10 +108,13 @@ document.addEventListener("DOMContentLoaded", () => {
             card.style.transform = "translateY(0)";
           });
 
-          window.setTimeout(() => {
-            card.classList.add("is-revealed");
-            card.style.transition = "";
-          }, (duration + delay) * 1000 + 50);
+          window.setTimeout(
+            () => {
+              card.classList.add("is-revealed");
+              card.style.transition = "";
+            },
+            (duration + delay) * 1000 + 50,
+          );
         });
       });
 

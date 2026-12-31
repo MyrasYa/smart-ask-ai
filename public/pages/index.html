@@ -12,6 +12,22 @@
 
   </head>
   <body class="min-h-screen flex flex-col">
+    <!-- Splash Screen -->
+    <div class="page-splash" role="status"
+      aria-label="Halaman Smart Ask sedang dimuat">
+      <div class="page-splash-inner">
+        <span class="page-splash-mark" aria-hidden="true">SA</span>
+        <p class="page-splash-kicker">Welcome to</p>
+        <h1 class="page-splash-title">Smart Ask</h1>
+        <span class="page-splash-line" aria-hidden="true"></span>
+      </div>
+    </div>
+    <script>
+      if (sessionStorage.getItem("smart-ask-loaded")) {
+        document.currentScript.previousElementSibling?.remove();
+      }
+    </script>
+
     <!-- Navbar -->
     <nav class="p-4 shadow-md" data-variant="clear">
       <div class="container mx-auto flex justify-between items-center">
@@ -95,7 +111,7 @@
           class="slide-in-bottom-content relative z-10 max-w-5xl mx-auto px-6">
           <!-- Badge -->
           <div
-            class="powered-badge inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 mb-6 2xl:mt-10">
+            class="powered-badge inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 mb-6 2xl:mt-10">
             <span class="robot-pulse" aria-hidden="true">
               <i data-lucide="bot" class="icon"></i>
             </span>
