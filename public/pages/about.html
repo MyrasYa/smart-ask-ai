@@ -5,30 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tentang Kami - Smart Ask</title>
     <meta name="description" content="Pelajari lebih lanjut tentang Smart Ask dan misi kami dalam menyediakan akses mudah ke teknologi AI.">
-    <link rel="stylesheet" href="style.css" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              heading: ['"Space Grotesk"', 'sans-serif'],
-              body: ['"Source Sans 3"', 'sans-serif'],
-            },
-          },
-        },
-      };
-    </script>
+    <link rel="stylesheet" href="../assets/vendor/glisse.css" />
+    <link rel="stylesheet" href="../assets/css/main.css" />
+    <link rel="stylesheet" href="../assets/css/tailwind.css" />
+    
   </head>
   <body class="min-h-screen flex flex-col">
     <!-- Navbar -->
-    <nav class="p-4 shadow-md">
+    <nav class="p-4 shadow-md" data-variant="clear">
       <div class="container mx-auto flex justify-between items-center">
         <a
           href="index.html"
-          class="text-white text-2xl font-bold font-heading rounded-md px-3 py-1 hover:bg-blue-700/50 transition-all"
-          >Smart Ask</a
-        >
+          class="text-white text-3xl font-bold font-heading rounded-md px-3 py-1  transition-all">Smart
+          Ask</a>
         
         <!-- Desktop Navigation -->
         <div class="hidden sm:flex space-x-4">
@@ -54,9 +43,7 @@
           id="mobile-menu-button"
           class="sm:hidden text-white focus:outline-none"
         >
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
+          <i data-lucide="menu" class="icon"></i>
         </button>
       </div>
     </nav>
@@ -64,9 +51,7 @@
     <!-- Mobile Navigation Overlay -->
     <div id="mobile-menu-overlay" class="mobile-nav-overlay">
       <button id="close-mobile-menu-button" class="close-mobile-menu-button text-white focus:outline-none">
-        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-        </svg>
+        <i data-lucide="x" class="icon"></i>
       </button>
       <ul class="mobile-nav-list text-right pr-4">
         <li><a href="index.html" class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors rounded-md">Beranda</a></li>
@@ -93,9 +78,7 @@
         <div class="info-card">
           <div class="flex items-start gap-4">
             <div class="card-icon shrink-0">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-              </svg>
+              <i data-lucide="zap" class="icon"></i>
             </div>
             <div>
               <h2 class="font-heading text-2xl font-bold text-gray-800 mb-3">Misi Kami</h2>
@@ -111,10 +94,7 @@
         <div class="info-card fade-in-staggered delay-2">
           <div class="flex items-start gap-4">
             <div class="card-icon shrink-0">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-              </svg>
+              <i data-lucide="eye" class="icon"></i>
             </div>
             <div>
               <h2 class="font-heading text-2xl font-bold text-gray-800 mb-3">Visi Kami</h2>
@@ -131,22 +111,22 @@
           <h2 class="font-heading text-2xl font-bold text-gray-800 mb-6">Teknologi yang Kami Gunakan</h2>
           <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div class="text-center p-4 bg-gray-50 rounded-lg">
-              <div class="text-3xl mb-2">🤖</div>
+              <img src="../assets/images/brands/ibm.svg" alt="IBM" class="brand-logo mx-auto mb-3" />
               <p class="font-semibold text-gray-800 font-heading">Granite AI</p>
               <p class="text-sm text-gray-600 font-body">Replicate</p>
             </div>
             <div class="text-center p-4 bg-gray-50 rounded-lg">
-              <div class="text-3xl mb-2">⚡</div>
+              <img src="../assets/images/brands/mistral.svg" alt="Mistral AI" class="brand-logo mx-auto mb-3" />
               <p class="font-semibold text-gray-800 font-heading">Mixtral</p>
               <p class="text-sm text-gray-600 font-body">Groq</p>
             </div>
             <div class="text-center p-4 bg-gray-50 rounded-lg">
-              <div class="text-3xl mb-2">📡</div>
+              <div class="brand-icon mx-auto mb-3"><i data-lucide="radio-tower" class="icon"></i></div>
               <p class="font-semibold text-gray-800 font-heading">Streaming</p>
               <p class="text-sm text-gray-600 font-body">Real-time</p>
             </div>
             <div class="text-center p-4 bg-gray-50 rounded-lg">
-              <div class="text-3xl mb-2">💻</div>
+              <img src="../assets/images/brands/nodejs.svg" alt="Node.js" class="brand-logo mx-auto mb-3" />
               <p class="font-semibold text-gray-800 font-heading">Node.js</p>
               <p class="text-sm text-gray-600 font-body">Express</p>
             </div>
@@ -156,9 +136,7 @@
         <!-- CTA -->
         <div class="text-center pt-8 fade-in-staggered delay-4">
           <a href="chat.html" class="btn-primary inline-flex items-center gap-2">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
-            </svg>
+            <i data-lucide="message-circle" class="icon"></i>
             Coba Smart Ask Sekarang
           </a>
         </div>
@@ -198,6 +176,7 @@
       </div>
     </footer>
     
-    <script src="script.js"></script>
+    <script src="../assets/vendor/lucide.min.js"></script>
+    <script src="../assets/js/app.js"></script>
   </body>
 </html>

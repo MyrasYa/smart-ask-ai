@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Ask - AI-Powered Q&A Platform</title>
+    <meta name="description"
+      content="Smart Ask - Dapatkan jawaban instan dari AI terkemuka seperti Granite dan Mixtral. Platform Q&A modern, cepat, dan mudah digunakan.">
+    <link rel="stylesheet" href="../assets/vendor/glisse.css" />
+    <link rel="stylesheet" href="../assets/css/main.css" />
+    <link rel="stylesheet" href="../assets/css/tailwind.css" />
+
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <!-- Navbar -->
+    <nav class="p-4 shadow-md" data-variant="clear">
+      <div class="container mx-auto flex justify-between items-center">
+        <a
+          href="/"
+          class="text-white text-3xl font-bold font-heading rounded-md px-3 py-1  transition-all">Smart
+          Ask</a>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden sm:flex space-x-4">
+          <a
+            href="/"
+            class="text-white hover:text-blue-200 rounded-md px-3 py-1 transition-all font-body border-b-2 border-blue-400">Beranda</a>
+          <a
+            href="/tentang"
+            class="text-white hover:text-blue-200 rounded-md px-3 py-1 transition-all font-body">Tentang</a>
+          <a
+            href="/kontak"
+            class="text-white hover:text-blue-200 rounded-md px-3 py-1 transition-all font-body">Kontak</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-button"
+          class="sm:hidden text-white focus:outline-none">
+          <i data-lucide="menu" class="icon"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Overlay -->
+    <div id="mobile-menu-overlay" class="mobile-nav-overlay">
+      <button
+        id="close-mobile-menu-button"
+        class="close-mobile-menu-button text-white focus:outline-none">
+        <i data-lucide="x" class="icon"></i>
+      </button>
+      <ul class="mobile-nav-list text-right pr-4">
+        <li>
+          <a href="/"
+            class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors rounded-md">Beranda</a>
+        </li>
+        <li>
+          <a href="/tentang"
+            class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors rounded-md">Tentang</a>
+        </li>
+        <li>
+          <a href="/kontak"
+            class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors rounded-md">Kontak</a>
+        </li>
+        <!-- Tambahkan link lain jika ada -->
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex flex-col items-center justify-center">
+      <!-- Hero Section -->
+      <section
+        id="hero-bg"
+        class="w-full h-screen flex items-center justify-center text-white text-center fade-in-staggered delay-1 relative overflow-hidden">
+        <!-- Gradient Overlay -->
+        <div
+          class="absolute inset-0 bg-gradient-to-br from-blue-900/30 via-transparent to-purple-900/20"></div>
+
+        <div class="hero-grid-light" aria-hidden="true">
+          <div class="hero-grid-lines"></div>
+          <div class="hero-grid-spotlight"></div>
+          <div class="hero-grid-sweep"></div>
+        </div>
+
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 overflow-hidden opacity-20">
+          <div
+            class="absolute top-20 left-10 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
+          <div
+            class="absolute bottom-20 right-10 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl animate-pulse"
+            style="animation-delay: 2s;"></div>
+        </div>
+
+        <div
+          class="slide-in-bottom-content relative z-10 max-w-5xl mx-auto px-6">
+          <!-- Badge -->
+          <div
+            class="powered-badge inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 mb-6 2xl:mt-10">
+            <span class="robot-pulse" aria-hidden="true">
+              <i data-lucide="bot" class="icon"></i>
+            </span>
+            <span class="text-sm font-medium">Powered by Granite & Mixtral
+              AI</span>
+          </div>
+
+          <h1
+            class="font-heading text-5xl md:text-7xl font-bold mb-6 leading-tight text-white">
+            Tanya Apa Saja,<br />
+            <span
+              class="text-gradient bg-gradient-to-r from-blue-300 via-blue-100 to-purple-300 bg-clip-text text-transparent">
+              AI Menjawab Instan
+            </span>
+          </h1>
+
+          <p
+            class="text-lg md:text-xl mb-10 max-w-2xl mx-auto text-blue-50 font-body leading-relaxed">
+            Platform Q&A berbasis AI dengan teknologi streaming. Dapatkan
+            jawaban cepat, akurat, dan mudah dipahami untuk semua pertanyaan
+            Anda.
+          </p>
+
+          <div
+            class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <a
+              href="/chat"
+              class="group relative inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-blue-700 text-white text-lg font-semibold font-heading py-4 px-8 rounded-xl shadow-2xl hover:shadow-blue-500/50 transition-all duration-300 hover:scale-105">
+              <i data-lucide="message-circle" class="icon"></i>
+              Mulai Chat Sekarang
+            </a>
+            <a
+              href="/tentang"
+              class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md text-white text-lg font-semibold font-heading py-4 px-8 rounded-xl border border-white/20 hover:bg-white/20 transition-all duration-300">
+              Pelajari Lebih Lanjut
+              <i data-lucide="chevron-right" class="icon"></i>
+            </a>
+          </div>
+
+          <!-- Stats -->
+          <div class="mt-16 pb-6 grid grid-cols-3 gap-8 max-w-2xl mx-auto">
+            <div class="text-center">
+              <div
+                class="text-3xl md:text-4xl font-bold font-heading mb-1">2+</div>
+              <div class="text-sm text-blue-200">Model AI</div>
+            </div>
+            <div class="text-center border-x border-white/20">
+              <div
+                class="text-3xl md:text-4xl font-bold font-heading mb-1">&lt;1s</div>
+              <div class="text-sm text-blue-200">Respon Waktu</div>
+            </div>
+            <div class="text-center">
+              <div
+                class="text-3xl md:text-4xl font-bold font-heading mb-1">24/7</div>
+              <div class="text-sm text-blue-200">Tersedia</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Developer Intro & Features Section -->
+      <section
+        id="about-and-advantages"
+        class="container mx-auto px-6 py-20 text-center fade-in-staggered delay-2">
+        <!-- Developer Introduction -->
+        <div class="max-w-4xl mx-auto mb-12">
+          <div class="glass-card p-8 md:p-12">
+            <div
+              class="w-20 h-20 bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl mx-auto mb-6 flex items-center justify-center text-white text-3xl font-bold">
+              RZ
+            </div>
+            <h2
+              class="font-heading text-3xl md:text-4xl font-bold mb-4 text-white">
+              Halo! Saya Rasya Akbar Muhammad Zein
+            </h2>
+            <p
+              class="text-lg md:text-xl text-blue-50 leading-relaxed font-body">
+              Pengembang di balik Smart Ask. Platform ini hadir untuk memberikan
+              akses mudah ke berbagai model AI canggih.
+              Misi saya adalah menjembatani kesenjangan antara teknologi AI yang
+              kompleks dan pengguna sehari-hari,
+              membuatnya lebih mudah diakses dan bermanfaat bagi semua.
+            </p>
+          </div>
+        </div>
+
+        <div class="tech-carousel" aria-label="Teknologi yang dikuasai">
+          <p class="tech-carousel-label">Teknologi yang saya kuasai</p>
+          <div class="tech-carousel-track">
+            <div class="tech-carousel-group">
+              <span>Next.js</span>
+              <span>React</span>
+              <span>MongoDB</span>
+              <span>Spring Boot</span>
+              <span>Node.js</span>
+              <span>Express</span>
+              <span>TypeScript</span>
+              <span>Tailwind CSS</span>
+            </div>
+            <div class="tech-carousel-group" aria-hidden="true">
+              <span>Next.js</span>
+              <span>React</span>
+              <span>MongoDB</span>
+              <span>Spring Boot</span>
+              <span>Node.js</span>
+              <span>Express</span>
+              <span>TypeScript</span>
+              <span>Tailwind CSS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Features Grid -->
+        <h3 class="font-heading text-3xl md:text-5xl font-bold text-white mb-4">
+          Mengapa Memilih Smart Ask?
+        </h3>
+        <p class="text-lg text-blue-100 mb-12 max-w-2xl mx-auto">
+          Platform AI Q&A modern dengan fitur-fitur canggih yang dirancang untuk
+          pengalaman terbaik
+        </p>
+
+        <div
+          id="feature-grid"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto mb-10"
+          aria-label="Fitur Smart Ask yang dapat disusun ulang">
+          <!-- Feature Card 1 -->
+          <div class="advantage-card fade-in-staggered delay-3 group">
+            <div class="card-icon">
+              <i data-lucide="brain-circuit" class="icon"></i>
+            </div>
+            <h4 class="font-heading text-xl font-bold text-gray-800 mb-3">
+              Pilihan Model AI Fleksibel
+            </h4>
+            <p class="text-gray-600 font-body">
+              Akses model AI terkemuka seperti Granite (Replicate) dan Mixtral
+              (Groq) dalam satu antarmuka yang mulus.
+            </p>
+          </div>
+
+          <!-- Feature Card 2 -->
+          <div class="advantage-card fade-in-staggered delay-4 group">
+            <div class="card-icon">
+              <i data-lucide="radio-tower" class="icon"></i>
+            </div>
+            <h4 class="font-heading text-xl font-bold text-gray-800 mb-3">
+              Respons Cepat & Streaming
+            </h4>
+            <p class="text-gray-600 font-body">
+              Dapatkan jawaban dalam hitungan detik dengan teknologi streaming
+              yang membuat interaksi terasa instan.
+            </p>
+          </div>
+
+          <!-- Feature Card 3 -->
+          <div class="advantage-card fade-in-staggered delay-5 group">
+            <div class="card-icon">
+              <i data-lucide="monitor" class="icon"></i>
+            </div>
+            <h4 class="font-heading text-xl font-bold text-gray-800 mb-3">
+              Antarmuka Intuitif & Rapi
+            </h4>
+            <p class="text-gray-600 font-body">
+              Desain yang bersih, responsif, dan mudah digunakan, dengan
+              dukungan Markdown dan penyorotan kode.
+            </p>
+          </div>
+
+          <!-- Feature Card 4 -->
+          <div class="advantage-card fade-in-staggered delay-6 group">
+            <div class="card-icon">
+              <i data-lucide="copy" class="icon"></i>
+            </div>
+            <h4 class="font-heading text-xl font-bold text-gray-800 mb-3">
+              Fitur Produktivitas
+            </h4>
+            <p class="text-gray-600 font-body">
+              Salin jawaban AI dengan mudah ke clipboard Anda untuk penggunaan
+              lebih lanjut.
+            </p>
+          </div>
+
+          <!-- Feature Card 5 -->
+          <div class="advantage-card fade-in-staggered delay-7 group">
+            <div class="card-icon">
+              <i data-lucide="code-2" class="icon"></i>
+            </div>
+            <h4 class="font-heading text-xl font-bold text-gray-800 mb-3">
+              Pengembangan Terbuka
+            </h4>
+            <p class="text-gray-600 font-body">
+              Dibangun dengan teknologi modern, mudah diintegrasikan dengan
+              model AI dan fitur baru di masa depan.
+            </p>
+          </div>
+
+          <!-- Feature Card 6 -->
+          <div class="advantage-card fade-in-staggered delay-8 group">
+            <div class="card-icon">
+              <i data-lucide="shield-check" class="icon"></i>
+            </div>
+            <h4 class="font-heading text-xl font-bold text-gray-800 mb-3">
+              Aman & Terpercaya
+            </h4>
+            <p class="text-gray-600 font-body">
+              Data Anda diproses dengan aman. Kami tidak menyimpan riwayat
+              percakapan di server kami.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-white p-8 text-center border-t border-white/10">
+      <div class="container mx-auto max-w-6xl">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 text-left">
+          <!-- Brand -->
+          <div class="md:col-span-2">
+            <h3 class="font-heading text-3xl font-bold mb-3">Smart Ask</h3>
+            <p class="text-blue-100 mb-4 font-body">
+              Platform AI Q&A modern yang memberikan akses mudah ke model AI
+              terkemuka untuk menjawab semua pertanyaan Anda.
+            </p>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h4 class="font-heading font-semibold mb-3">Navigasi</h4>
+            <ul class="space-y-2 font-body">
+              <li><a href="/"
+                  class="text-blue-100 hover:text-white transition-colors">Beranda</a></li>
+              <li><a href="/tentang"
+                  class="text-blue-100 hover:text-white transition-colors">Tentang</a></li>
+              <li><a href="/chat"
+                  class="text-blue-100 hover:text-white transition-colors">Chat
+                  AI</a></li>
+              <li><a href="/kontak"
+                  class="text-blue-100 hover:text-white transition-colors">Kontak</a></li>
+            </ul>
+          </div>
+
+          <!-- Legal -->
+          <div>
+            <h4 class="font-heading font-semibold mb-3">Legal</h4>
+            <ul class="space-y-2 font-body">
+              <li><a href="/privasi"
+                  class="text-blue-100 hover:text-white transition-colors">Kebijakan
+                  Privasi</a></li>
+              <li><a href="/ketentuan"
+                  class="text-blue-100 hover:text-white transition-colors">Syarat
+                  & Ketentuan</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="border-t border-white/10 pt-6">
+          <p class="text-blue-100 font-body">&copy; 2025 Smart Ask. Hak Cipta
+            Dilindungi Undang-Undang.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../assets/vendor/lucide.min.js"></script>
+    <script src="../assets/vendor/motion.js"></script>
+    <script src="../assets/js/app.js"></script>
+  </body>
+</html>

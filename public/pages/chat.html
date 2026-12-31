@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat AI - Smart Ask</title>
+    <meta name="description" content="Chat dengan AI terkemuka seperti Granite dan Mixtral. Dapatkan jawaban instan untuk semua pertanyaan Anda.">
+    <link rel="stylesheet" href="../assets/vendor/glisse.css" />
+    <link rel="stylesheet" href="../assets/css/main.css" />
+    <link rel="stylesheet" href="../assets/css/tailwind.css" />
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <!-- Navbar -->
+    <nav class="p-4 shadow-md" data-variant="clear">
+      <div class="container mx-auto flex justify-between items-center">
+        <a
+          href="index.html"
+          class="text-white text-3xl font-bold font-heading rounded-md px-3 py-1  transition-all">Smart
+          Ask</a>
+
+        <!-- Desktop Navigation Links (Hidden on Mobile) -->
+        <div class="hidden sm:flex space-x-4">
+          <a href="index.html" class="text-white hover:text-blue-200 rounded-md px-3 py-1 transition-all font-body">Beranda</a>
+          <a href="about.html" class="text-white hover:text-blue-200 rounded-md px-3 py-1 transition-all font-body">Tentang</a>
+          <a href="contact.html" class="text-white hover:text-blue-200 rounded-md px-3 py-1 transition-all font-body">Kontak</a>
+        </div>
+
+        <!-- Mobile Menu Button (Hamburger Icon) -->
+        <button
+          id="mobile-menu-button"
+          class="sm:hidden text-white focus:outline-none"
+        >
+          <i data-lucide="menu" class="icon"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Overlay -->
+    <div id="mobile-menu-overlay" class="mobile-nav-overlay">
+      <button
+        id="close-mobile-menu-button"
+        class="close-mobile-menu-button text-white focus:outline-none"
+      >
+        <i data-lucide="x" class="icon"></i>
+      </button>
+      <ul class="mobile-nav-list text-right pr-4">
+        <li>
+          <a href="index.html" class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors rounded-md">Beranda</a>
+        </li>
+        <li>
+          <a href="about.html" class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors rounded-md">Tentang</a>
+        </li>
+        <li>
+          <a href="contact.html" class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors rounded-md">Kontak</a>
+        </li>
+      </ul>
+    </div>
+
+    <main class="chat-page flex-grow">
+      <section class="chat-shell">
+        <header class="chat-heading fade-in-staggered delay-1">
+          <div class="chat-heading-icon">
+            <i data-lucide="bot-message-square" class="icon"></i>
+          </div>
+          <div>
+            <p class="chat-eyebrow">Asisten AI Smart Ask</p>
+            <h1 class="font-heading">Chat AI</h1>
+            <p>Tanyakan apa saja dan dapatkan respons dari model pilihan Anda.</p>
+          </div>
+        </header>
+
+        <form id="chat-form" class="chat-compose lg-glass fade-in-staggered delay-2" data-variant="regular">
+          <div class="provider-field">
+            <span>Model AI</span>
+            <div class="select-wrap custom-select">
+              <i data-lucide="brain-circuit" class="icon"></i>
+              <select id="ai-provider" class="native-select" aria-hidden="true" tabindex="-1">
+                <option value="replicate">Granite · Replicate</option>
+                <option value="groq">Mixtral · Groq</option>
+              </select>
+              <button type="button" class="provider-trigger" aria-haspopup="listbox" aria-expanded="false">
+                <span class="provider-label">Granite · Replicate</span>
+                <i data-lucide="chevron-down" class="icon"></i>
+              </button>
+              <div class="provider-menu" role="listbox" aria-label="Pilih model AI">
+                <button type="button" class="provider-option selected" role="option" aria-selected="true" data-value="replicate">
+                  <span>Granite</span><small>Replicate</small>
+                </button>
+                <button type="button" class="provider-option" role="option" aria-selected="false" data-value="groq">
+                  <span>Mixtral</span><small>Groq</small>
+                </button>
+              </div>
+            </div>
+          </div>
+          <label class="prompt-field" for="user-input">
+            <span>Pertanyaan</span>
+            <div class="prompt-wrap">
+              <i data-lucide="sparkles" class="icon"></i>
+              <input type="text" id="user-input" placeholder="Tulis pertanyaan Anda..." required />
+            </div>
+          </label>
+          <button type="submit" class="chat-send">
+            <i data-lucide="arrow-up" class="icon"></i>
+            <span>Kirim</span>
+          </button>
+        </form>
+
+        <div id="chat-log" class="chat-log lg-glass fade-in-staggered delay-3" data-variant="regular">
+          <div class="chat-empty" id="welcome-message">
+            <div class="chat-empty-icon">
+              <i data-lucide="messages-square" class="icon"></i>
+            </div>
+            <h2>Mulai percakapan</h2>
+            <p>Pilih model AI, lalu tulis pertanyaan pertama Anda.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="text-white p-8 text-center border-t border-white/10">
+      <div class="container mx-auto max-w-6xl">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 text-left">
+          <div class="md:col-span-2">
+            <h3 class="font-heading text-2xl font-bold mb-3">Smart Ask</h3>
+            <p class="text-blue-100 mb-4 font-body">Platform AI Q&A modern yang memberikan akses mudah ke model AI terkemuka untuk menjawab semua pertanyaan Anda.</p>
+          </div>
+          <div>
+            <h4 class="font-heading font-semibold mb-3">Navigasi</h4>
+            <ul class="space-y-2 font-body">
+              <li><a href="index.html" class="text-blue-100 hover:text-white transition-colors">Beranda</a></li>
+              <li><a href="about.html" class="text-blue-100 hover:text-white transition-colors">Tentang</a></li>
+              <li><a href="chat.html" class="text-blue-100 hover:text-white transition-colors">Chat AI</a></li>
+              <li><a href="contact.html" class="text-blue-100 hover:text-white transition-colors">Kontak</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-heading font-semibold mb-3">Legal</h4>
+            <ul class="space-y-2 font-body">
+              <li><a href="privacy.html" class="text-blue-100 hover:text-white transition-colors">Kebijakan Privasi</a></li>
+              <li><a href="terms.html" class="text-blue-100 hover:text-white transition-colors">Syarat & Ketentuan</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="border-t border-white/10 pt-6">
+          <p class="text-blue-100 font-body">&copy; 2025 Smart Ask. Hak Cipta Dilindungi Undang-Undang.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../assets/vendor/marked.min.js"></script>
+    <script src="../assets/vendor/purify.min.js"></script>
+    <link rel="stylesheet" href="../assets/vendor/monokai-sublime.min.css" />
+    <script src="../assets/vendor/highlight.min.js"></script>
+    <script src="../assets/vendor/lucide.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/chat.js"></script>
+  </body>
+</html>
